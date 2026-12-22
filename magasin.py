@@ -50,9 +50,7 @@ class ComposantVente(ABC):
     @abstractmethod
     def ventes_totales(self) -> float:
         pass
-    @abstractmethod
-    def ventes_totales(self) -> float:
-        pass
+    
     @abstractmethod
     def nombre_transactions(self) -> int:
         pass
@@ -69,8 +67,6 @@ class Feuille(ComposantVente):
 class Employe(Feuille):
     def __init__(self, nom: str):
         super().__init__(nom)
-
-
 
     def ventes_totales(self) -> float:
         total = 0.0
@@ -96,7 +92,7 @@ class Employe(Feuille):
 # ============================================================
 class Composite(ComposantVente):
     @abstractmethod
-    def ajouter(self, employe: Employe) -> None:
+    def ajouter(self, x) -> None:
         pass
 
 class Succursale(Composite):
